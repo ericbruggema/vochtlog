@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "92b93e56f5d9da4b485a0f8000f714c3",
+    "entities": [
+      {
+        "tableName": "drank",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `naam` TEXT NOT NULL, `cl` REAL, `categorie` TEXT NOT NULL, `vorm` TEXT NOT NULL, `kleur` INTEGER NOT NULL, `foto` TEXT, `favoriet` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "naam",
+            "columnName": "naam",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cl",
+            "columnName": "cl",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "categorie",
+            "columnName": "categorie",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vorm",
+            "columnName": "vorm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kleur",
+            "columnName": "kleur",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "foto",
+            "columnName": "foto",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "favoriet",
+            "columnName": "favoriet",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "periode",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `start` INTEGER NOT NULL, `einde` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "start",
+            "columnName": "start",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "einde",
+            "columnName": "einde",
+            "affinity": "INTEGER",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "meting",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `periodeId` INTEGER NOT NULL, `tijd` INTEGER NOT NULL, `soort` TEXT NOT NULL, `cl` REAL, `drankId` INTEGER, `dranknaam` TEXT, `uiterlijk` TEXT, `bloed` INTEGER, `notitie` TEXT, FOREIGN KEY(`periodeId`) REFERENCES `periode`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "periodeId",
+            "columnName": "periodeId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tijd",
+            "columnName": "tijd",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "soort",
+            "columnName": "soort",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cl",
+            "columnName": "cl",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "drankId",
+            "columnName": "drankId",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "dranknaam",
+            "columnName": "dranknaam",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "uiterlijk",
+            "columnName": "uiterlijk",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "bloed",
+            "columnName": "bloed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "notitie",
+            "columnName": "notitie",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_meting_periodeId",
+            "unique": false,
+            "columnNames": [
+              "periodeId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_meting_periodeId` ON `${TABLE_NAME}` (`periodeId`)"
+          },
+          {
+            "name": "index_meting_tijd",
+            "unique": false,
+            "columnNames": [
+              "tijd"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_meting_tijd` ON `${TABLE_NAME}` (`tijd`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "periode",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "periodeId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '92b93e56f5d9da4b485a0f8000f714c3')"
+    ]
+  }
+}

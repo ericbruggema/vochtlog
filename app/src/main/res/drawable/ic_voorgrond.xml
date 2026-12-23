@@ -1,0 +1,15 @@
+<!-- Lachende waterdruppel (drinken) met een klein geel druppeltje (plassen). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#E9F6FF" android:pathData="M48,25C48,25 28,47 28,61A20,20 0,0 0,68 61C68,47 48,25 48,25Z" />
+    <path android:fillColor="#B5DEFA" android:pathData="M31.5,72A20,20 0,0 0,68 61C68,58.5 67.4,55.8 66.4,53C66,66 50,77 31.5,72Z" />
+    <path android:fillColor="#123A5C" android:pathData="M38.4,58a2.6,3.2 0,1 0,5.2 0a2.6,3.2 0,1 0,-5.2 0z" />
+    <path android:fillColor="#123A5C" android:pathData="M51.4,58a2.6,3.2 0,1 0,5.2 0a2.6,3.2 0,1 0,-5.2 0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M40.6,56.8a1,1 0,1 0,2 0a1,1 0,1 0,-2 0z M53.6,56.8a1,1 0,1 0,2 0a1,1 0,1 0,-2 0z" />
+    <path android:fillColor="#F7A8B8" android:pathData="M32.8,64.5a2.7,1.9 0,1 0,5.4 0a2.7,1.9 0,1 0,-5.4 0z M56.8,64.5a2.7,1.9 0,1 0,5.4 0a2.7,1.9 0,1 0,-5.4 0z" />
+    <path android:strokeColor="#123A5C" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M42.5,65.5Q47.5,71.5 52.5,65.5" />
+    <path android:fillColor="#FFD24A" android:strokeColor="#1D66A5" android:strokeWidth="2.4" android:pathData="M74,50C74,50 64.5,61 64.5,68.5A9.5,9.5 0,0 0,83.5 68.5C83.5,61 74,50 74,50Z" />
+    <path android:fillColor="#4A3500" android:pathData="M69.5,67a1.3,1.6 0,1 0,2.6 0a1.3,1.6 0,1 0,-2.6 0z M75.9,67a1.3,1.6 0,1 0,2.6 0a1.3,1.6 0,1 0,-2.6 0z" />
+    <path android:strokeColor="#4A3500" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M71.8,71Q74,73.6 76.2,71" />
+</vector>
