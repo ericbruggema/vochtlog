@@ -9,6 +9,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,11 +33,14 @@ typealias Meld = (String, (() -> Unit)?) -> Unit
 @Composable
 fun VandaagScherm(vm: MainViewModel, g: Gegevens, vandaag: LocalDate, meld: Meld, naarDrinken: () -> Unit) {
     val periode = g.actief
+    var info by remember { mutableStateOf(false) }
+    if (info) InfoDialoog(meld) { info = false }
     if (periode == null) {
         Column(Modifier.fillMaxSize().padding(32.dp), Arrangement.Center, Alignment.CenterHorizontally) {
             Text("Bijhouden wat je drinkt en plast", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Spacer(Modifier.height(24.dp))
             Button({ vm.nieuwePeriode() }, Modifier.fillMaxWidth().height(72.dp)) { Text("Start", fontSize = 24.sp) }
+            TextButton({ info = true }, Modifier.padding(top = 12.dp)) { Text("Over VochtLog") }
         }
         return
     }
@@ -53,6 +58,7 @@ fun VandaagScherm(vm: MainViewModel, g: Gegevens, vandaag: LocalDate, meld: Meld
                     val s = periode.start.lokaal()
                     Text("Gestart ${s.toLocalDate().kort()} om ${s.tijdTekst()}", style = MaterialTheme.typography.bodyMedium)
                 }
+                IconButton({ info = true }) { Icon(Icons.Default.Info, "Over VochtLog") }
                 OutlinedButton({ resetVragen = true }) { Text("Reset") }
             }
         }

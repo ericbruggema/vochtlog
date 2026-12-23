@@ -49,7 +49,7 @@ VochtLog is een notitiehulpmiddel en geeft geen medisch advies.
 
 ## Installeren
 
-Bouw de APK (zie hieronder), zet hem op je telefoon en tik erop. Android vraagt om "installeren uit onbekende bron" toe te staan.
+Download `VochtLog.apk` bij de [nieuwste release](https://github.com/ericbruggema/vochtlog/releases/latest) en tik erop. Android vraagt om "installeren uit onbekende bron" toe te staan.
 
 ## Bouwen
 
@@ -76,4 +76,5 @@ Kotlin, Jetpack Compose en Room. Alles staat in `app/src/main/java/nl/drinkplas/
 | `DrankenScherm.kt` | Dranken kiezen en beheren |
 | `OverzichtScherm.kt` | Overzicht en exportkeuze |
 | `Grafiek.kt`, `Export.kt` | Grafiek, afbeelding en delen |
+| `InfoDialoog.kt` | Korte info en link naar GitHub |
 | `Icoon.kt` | Getekende plaatjes |
