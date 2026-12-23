@@ -2,6 +2,9 @@ package nl.drinkplas
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -80,6 +83,7 @@ fun VandaagScherm(vm: MainViewModel, g: Gegevens, vandaag: LocalDate, meld: Meld
                 }
             }
         }
+        item { MeldingKnop(meld) }
         item { Text("Vandaag", style = MaterialTheme.typography.titleMedium) }
         if (lijst.isEmpty()) item { Text("Nog niets genoteerd.") }
         items(lijst, key = { it.id }) { MetingRegel(it, g) { dialoog = it } }
@@ -93,6 +97,33 @@ fun VandaagScherm(vm: MainViewModel, g: Gegevens, vandaag: LocalDate, meld: Meld
         confirmButton = { TextButton({ vm.nieuwePeriode(); resetVragen = false }) { Text("Reset") } },
         dismissButton = { TextButton({ resetVragen = false }) { Text("Annuleren") } },
     )
+}
+
+/** Zet de vaste melding aan of uit; vraagt de eerste keer zelf om toestemming (Android 13+). */
+@Composable
+private fun MeldingKnop(meld: Meld) {
+    val app = LocalContext.current.applicationContext as App
+    val aan by app.meldingAan.collectAsState()
+    val mag by app.meldingMag.collectAsState()
+    var zelfGetikt by remember { mutableStateOf(false) }
+    val uitleg = { meld("Meldingen staan uit. Zet ze aan in de Android-instellingen.", null) }
+    val vraag = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ja ->
+        if (!ja && zelfGetikt) uitleg()
+    }
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= 33 && aan && !mag && !app.meldingGevraagd) {
+            app.meldingGevraagd = true
+            vraag.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+    val zichtbaar = aan && mag
+    OutlinedButton({
+        app.zetMelding(!zichtbaar)
+        if (!zichtbaar && !mag) {
+            zelfGetikt = true
+            if (Build.VERSION.SDK_INT >= 33) vraag.launch(android.Manifest.permission.POST_NOTIFICATIONS) else uitleg()
+        }
+    }, Modifier.fillMaxWidth()) { Text(if (zichtbaar) "Melding stoppen" else "Melding tonen") }
 }
 
 @Composable

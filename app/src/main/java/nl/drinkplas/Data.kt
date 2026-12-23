@@ -3,7 +3,14 @@ package nl.drinkplas
 import android.app.Application
 import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteDatabase
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 enum class Categorie(val label: String) {
     KOFFIE("Koffie"), THEE("Thee"), FRIS("Fris"), ZUIVEL("Zuivel"), SAPPEN("Sappen"), OVERIG("Water/overig")
@@ -84,6 +91,42 @@ abstract class AppDatabase : RoomDatabase() {
 }
 
 class App : Application() {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val instellingen by lazy { getSharedPreferences("instellingen", MODE_PRIVATE) }
+
+    /** Keuze van de gebruiker, en of Android meldingen toestaat. */
+    val meldingAan by lazy { MutableStateFlow(instellingen.getBoolean("melding", true)) }
+    val meldingMag by lazy { MutableStateFlow(Melding.toegestaan(this)) }
+
+    /** Of we al eens uit onszelf om toestemming hebben gevraagd. */
+    var meldingGevraagd
+        get() = instellingen.getBoolean("gevraagd", false)
+        set(v) = instellingen.edit().putBoolean("gevraagd", v).apply()
+
+    override fun onCreate() {
+        super.onCreate()
+        Melding.maakKanaal(this)
+        scope.launch { meldingStand.collect(::verwerk) }
+    }
+
+    fun zetMelding(aan: Boolean) {
+        instellingen.edit().putBoolean("melding", aan).apply()
+        meldingAan.value = aan
+    }
+
+    /** De lopende periode met totalen, of null als er geen melding hoort te staan. */
+    private val meldingStand: Flow<Pair<Periode, Totaal>?> by lazy {
+        combine(meldingAan, meldingMag, db.dao().periodes(), db.dao().metingen()) { aan, mag, periodes, metingen ->
+            periodes.firstOrNull { it.einde == null }?.takeIf { aan && mag }
+                ?.let { p -> p to metingen.filter { it.periodeId == p.id }.totaal() }
+        }
+    }
+
+    private fun verwerk(stand: Pair<Periode, Totaal>?) =
+        if (stand == null) Melding.stop(this) else Melding.toon(this, stand.first, stand.second)
+
+    suspend fun werkMeldingBij() = verwerk(meldingStand.first())
+
     val db by lazy {
         Room.databaseBuilder(this, AppDatabase::class.java, "drinkplas.db")
             .addCallback(object : RoomDatabase.Callback() {

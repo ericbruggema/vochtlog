@@ -23,6 +23,7 @@ De screenshots tonen verzonnen voorbeeldgegevens.
 - **Plassen:** altijd met het aantal cl.
 - **Poepen:** hoe het eruitziet (meerdere keuzes mogelijk), bloed ja/nee en een optionele notitie.
 - **Aanpassen:** tik op een meting om de tijd of inhoud te wijzigen of hem te verwijderen.
+- **Vaste melding:** je tellers staan in het meldingenscherm. Veeg je hem weg, dan komt hij meteen terug; stoppen doe je met **Melding stoppen** in de app.
 - **Overzicht:** per dag, week, periode of alles, met grafiek en tijdlijn.
 
 **Start** begint de eerste meetperiode. **Reset** zet de tellers op 0 en begint een nieuwe periode; oude metingen blijven bewaard.
@@ -76,5 +77,6 @@ Kotlin, Jetpack Compose en Room. Alles staat in `app/src/main/java/nl/drinkplas/
 | `DrankenScherm.kt` | Dranken kiezen en beheren |
 | `OverzichtScherm.kt` | Overzicht en exportkeuze |
 | `Grafiek.kt`, `Export.kt` | Grafiek, afbeelding en delen |
+| `Melding.kt` | Vaste melding met de tellers |
 | `InfoDialoog.kt` | Korte info en link naar GitHub |
 | `Icoon.kt` | Getekende plaatjes |

@@ -25,6 +25,12 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
 
+    override fun onResume() {
+        super.onResume()
+        // Ook na de toestemmingsvraag of een bezoek aan de Android-instellingen.
+        (application as App).meldingMag.value = Melding.toegestaan(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
